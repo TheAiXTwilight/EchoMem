@@ -1,0 +1,49 @@
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python, Node, Rust and editor output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+node_modules/
+frontend/target/
+frontend/tsconfig.tsbuildinfo
+.DS_Store
+._*
+
+# Runtime data and private user content
+data/
+logs/
+benchmark-results/
+*.db
+*.db-shm
+*.db-wal
+*.wav
+*.enc
+
+# Checkpoints, backups and generated archives
+.dependency_backups/
+*.before*
+*.after
+*.pages
+*.pdf
+*.key
+*.zip
+*.log
+*.pid
+
+# Large local runtimes and generated model artifacts
+tools/
+EchoMem-wakeword-training/artifacts/
+EchoMem-wakeword-training/diagnostics/
+EchoMem-wakeword-training/logs/
+EchoMem-wakeword-training/evaluation/recorded_pilot/
+EchoMem-wakeword-training/evaluation/smoke_test/*.log
+models/kokoro/*.onnx
+models/kokoro/*.bin
+models/piper/*.onnx
+models/piper/*.json
