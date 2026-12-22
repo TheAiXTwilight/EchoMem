@@ -1,0 +1,36 @@
+{
+  "status": "candidate_deployed_for_integration_testing",
+  "wake_word": "hey echo",
+  "format": "livekit-wakeword-v2",
+  "threshold": 0.5,
+  "source_model": "/Users/aixtwilight/work_directory/EchoMem/EchoMem-wakeword-training/artifacts/full_training_20261206-141153/model/hey_echo.onnx",
+  "deployed_model": "/Users/aixtwilight/work_directory/EchoMem/models/wakeword/hey_echo.onnx",
+  "sha256": "16d44563efdd650386e23d3d8daaaa49b34b94b5fdb03cd08bca50a58990ec1a",
+  "deployed_at": "2026-12-08T11:05:43.880444+05:30",
+  "runtime_version": "2.1.4",
+  "training": {
+    "steps": 5000,
+    "batch_rows": 64,
+    "workers": 0,
+    "device": "Apple M2 MPS"
+  },
+  "recorded_pilot": {
+    "speaker_count": 1,
+    "positive_clips": 5,
+    "negative_clips": 16,
+    "true_positives_at_0_50": 5,
+    "false_negatives_at_0_50": 0,
+    "false_positives_at_0_50": 0,
+    "true_negatives_at_0_50": 16,
+    "lowest_positive_score_in_echomem_wrapper": 0.570159,
+    "highest_negative_score_in_echomem_wrapper": 0.035424
+  },
+  "limitations": [
+    "Candidate status only.",
+    "Single recorded speaker.",
+    "No multi-speaker evaluation.",
+    "No long-duration false-alarms-per-hour measurement.",
+    "No noisy-room or distance evaluation.",
+    "End-to-end EchoMem physical activation remains pending."
+  ]
+}
