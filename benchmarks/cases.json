@@ -1,0 +1,16 @@
+{
+  "candidate_pool": 50,
+  "case_count": 5,
+  "description": "Automatically derives private retrieval cases from recent local EchoMem memories.",
+  "mode": "automatic_local",
+  "privacy": {
+    "export_expected_phrases": false,
+    "export_memory_content": false,
+    "export_questions": false,
+    "ground_truth": "selected_source_id",
+    "print_memory_content": false
+  },
+  "timeout_seconds": 120,
+  "top_k": 5,
+  "version": 2
+}

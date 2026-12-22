@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "description": "Private EchoMem benchmark questions. Do not commit real personal memory content.",
+  "defaults": {
+    "timeout_seconds": 120,
+    "top_k": 5
+  },
+  "cases": [
+    {
+      "id": "recent-work",
+      "enabled": false,
+      "question": "What was I working on most recently?",
+      "expected_any": [
+        "replace with a phrase that exists in the expected memory"
+      ]
+    },
+    {
+      "id": "application-context",
+      "enabled": false,
+      "question": "Which application was I using for the selected task?",
+      "expected_any": [
+        "replace with the expected application or task phrase"
+      ]
+    },
+    {
+      "id": "specific-event",
+      "enabled": false,
+      "question": "What happened during the selected work session?",
+      "expected_any": [
+        "replace with a phrase from the expected source memory"
+      ]
+    },
+    {
+      "id": "time-context",
+      "enabled": false,
+      "question": "What did I do during the selected time period?",
+      "expected_any": [
+        "replace with a phrase from the expected source memory"
+      ]
+    },
+    {
+      "id": "document-context",
+      "enabled": false,
+      "question": "What was the selected document or page about?",
+      "expected_any": [
+        "replace with a phrase from the expected source memory"
+      ]
+    }
+  ]
+}
