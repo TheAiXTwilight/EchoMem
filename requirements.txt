@@ -1,0 +1,47 @@
+# EchoMem backend — Python dependencies
+# Install:  pip install -r requirements.txt
+#
+# Everything here runs locally. No cloud AI SDK is included, deliberately:
+# there is no OpenAI/Gemini/Claude/Anthropic dependency anywhere in this file.
+
+# ---------------------------------------------------------------- core server
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.8.0
+pydantic-settings>=2.4.0
+python-multipart>=0.0.9          # multipart uploads for /api/stt and /api/capture/frame
+aiofiles>=24.1.0
+httpx>=0.27.0                    # talks to the LOCAL Ollama daemon only
+
+# -------------------------------------------------------------- storage layer
+lancedb>=0.15.0                  # vector store (flat/brute-force index in v1)
+pyarrow>=17.0.0                  # LanceDB columnar schema
+cryptography>=43.0.0             # AES-256-GCM + PBKDF2
+numpy>=1.26.0
+pillow>=10.4.0                   # screenshot downscaling + perceptual hashing
+psutil>=6.0.0                    # cross-platform RAM/pressure/process metrics
+
+# ------------------------------------------------------------- local AI stack
+# Deterministic screenshot OCR: lightweight PaddleOCR models on ONNX Runtime
+rapidocr>=3.4.0
+onnxruntime>=1.20.0
+
+# Speech-to-text: CTranslate2 build of Whisper (CPU, INT8, ~142 MB for base.en)
+faster-whisper>=1.0.3
+
+# Text-to-speech: Kokoro-82M via ONNX Runtime (Apache-2.0, 54 voices, CPU)
+kokoro-onnx>=0.4.6
+piper-tts>=1.3.0                 # low-memory production voice for 4/6 GB profiles
+
+# Wake word: LiveKit's ONNX detector (openWakeWord-compatible model format)
+livekit-wakeword>=2.0.0,<3.0.0
+
+# ----------------------------------------------------------------- peripheral
+mss>=9.0.1                       # cross-platform screen capture
+sounddevice>=0.5.1               # PortAudio bindings for mic capture + playback
+
+# ------------------------------------------------------------------- optional
+# pywin32>=306 ; sys_platform == "win32"   # native window titles (ctypes fallback used instead)
+# pykokoro>=0.1.0                          # alternative Kokoro runtime (either it or kokoro-onnx)
+
+

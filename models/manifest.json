@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "manifest_version": "2026.09.29",
+  "profiles": {
+    "lite": {
+      "components": ["qwen-0.8b", "nomic-v1.5", "rapidocr-en", "whisper-tiny-en", "piper-lessac", "hey-echo"]
+    },
+    "balanced": {
+      "components": ["qwen-2b-q4", "nomic-v1.5", "rapidocr-en", "whisper-base-en", "piper-lessac", "hey-echo"]
+    },
+    "performance": {
+      "components": ["qwen-2b-q4", "nomic-v1.5", "rapidocr-en", "whisper-base-en", "kokoro-82m", "piper-lessac", "hey-echo"]
+    }
+  },
+  "artifacts": {
+    "qwen-0.8b": {
+      "kind": "ollama", "model": "qwen3.5:0.8b", "download_bytes": 1000000000,
+      "installed_bytes": 1100000000, "license": "Qwen license", "required": true
+    },
+    "qwen-2b-q4": {
+      "kind": "ollama", "model": "qwen3.5:2b-q4_K_M", "download_bytes": 1900000000,
+      "installed_bytes": 2100000000, "license": "Qwen license", "required": true
+    },
+    "nomic-v1.5": {
+      "kind": "ollama", "model": "nomic-embed-text:v1.5", "download_bytes": 274000000,
+      "installed_bytes": 300000000, "license": "Apache-2.0", "required": true
+    },
+    "rapidocr-en": {
+      "kind": "python-package", "package": "rapidocr", "download_bytes": 0,
+      "installed_bytes": 120000000, "license": "Apache-2.0", "required": true
+    },
+    "whisper-tiny-en": {
+      "kind": "faster-whisper-cache", "model": "tiny.en", "download_bytes": 75000000,
+      "installed_bytes": 80000000, "license": "MIT", "required": true
+    },
+    "whisper-base-en": {
+      "kind": "faster-whisper-cache", "model": "base.en", "download_bytes": 145000000,
+      "installed_bytes": 155000000, "license": "MIT", "required": true
+    },
+    "piper-lessac": {
+      "kind": "file-set", "download_bytes": 65000000, "installed_bytes": 70000000,
+      "license": "voice-specific; verify before distribution", "required": true,
+      "files": [
+        {"destination": "models/piper/en_US-lessac-medium.onnx", "url": null, "sha256": null},
+        {"destination": "models/piper/en_US-lessac-medium.onnx.json", "url": null, "sha256": null}
+      ]
+    },
+    "kokoro-82m": {
+      "kind": "file-set", "download_bytes": 330000000, "installed_bytes": 350000000,
+      "license": "Apache-2.0", "required": true,
+      "files": [
+        {"destination": "models/kokoro/kokoro-v1.0.onnx", "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx", "sha256": null},
+        {"destination": "models/kokoro/voices-v1.0.bin", "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin", "sha256": null}
+      ]
+    },
+    "hey-echo": {
+      "kind": "project-release", "download_bytes": 0, "installed_bytes": 5000000,
+      "license": "project-trained model; document dataset and license", "required": true,
+      "files": [{"destination": "models/wakeword/hey_echo.onnx", "url": null, "sha256": null}]
+    }
+  }
+}
